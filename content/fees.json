@@ -1,0 +1,34 @@
+{
+  "intro": "Modera Counseling is committed to providing transparent information about the cost of services so that you can make informed decisions about your mental health care.",
+  "insurance_lead": "We participate with select health insurance plans, including:",
+  "plans": [
+    "Medicare",
+    "Select Optum/UnitedHealthcare behavioral health plans"
+  ],
+  "insurance_notes": "Insurance participation varies by specific plan and benefit structure. Please contact us to confirm whether your insurance plan is accepted.\n\nClients are encouraged to verify their mental health benefits, including deductibles, copayments, coinsurance and any applicable authorization requirements.",
+  "verify_note": "Verification of benefits does not guarantee payment by your insurance company.",
+  "selfpay_intro": "Private-pay services are available for individuals who prefer not to use insurance or whose insurance plans are not accepted.",
+  "fees": [
+    {
+      "service": "Initial clinical assessment",
+      "fee": "$200"
+    },
+    {
+      "service": "Individual psychotherapy — 60-minute appointment",
+      "fee": "$150"
+    },
+    {
+      "service": "Individual psychotherapy — 45-minute appointment",
+      "fee": "$125"
+    },
+    {
+      "service": "Individual psychotherapy — 30-minute appointment",
+      "fee": "$100"
+    }
+  ],
+  "fees_note": "Applicable insurance agreements and federal requirements may affect payment arrangements.",
+  "policy_title": "Cancellation and Missed Appointment Policy",
+  "policy_body": "Your appointment time is reserved especially for you. If you need to cancel or reschedule, please provide at least 24 hours’ notice by calling or emailing our office.\n\nAppointments cancelled with less than 24 hours’ notice, or missed without notice, may be subject to a fee of [$__]. This fee is not billed to insurance and is the responsibility of the client.\n\nArriving more than 15 minutes late may require rescheduling, and the appointment may be treated as a late cancellation.\n\nWe understand that emergencies and unexpected illness happen. Exceptions may be made at the clinician’s discretion.",
+  "gfe_title": "Good Faith Estimates",
+  "gfe_body": "Individuals who are uninsured or choose not to use their insurance may be entitled to receive a Good Faith Estimate outlining the anticipated cost of services under the No Surprises Act.\n\nPlease contact Modera Counseling for additional information regarding fees, payment arrangements and insurance participation."
+}

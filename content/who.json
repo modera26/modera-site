@@ -1,0 +1,81 @@
+{
+  "intro": "Modera Counseling has a special focus on individuals who care for and support others.",
+  "groups": [
+    {
+      "eyebrow": "",
+      "title": "Helping professionals",
+      "subtitle": "",
+      "photo": "/images/helping-professional.jpg",
+      "photo_alt": "A nurse in scrubs taking a quiet break with a warm mug by a window at dusk",
+      "body": "Your work requires compassion, patience, emotional availability and the ability to manage challenging situations. But the demands of helping others do not always end when the workday is over.\n\nYou may find yourself emotionally exhausted, struggling to establish boundaries or feeling disconnected from the work that once brought you fulfillment.",
+      "list_lead": "Modera Counseling provides support for healthcare professionals, social workers, educators, first responders and other helping professionals experiencing:",
+      "items": [
+        "Professional burnout",
+        "Compassion fatigue",
+        "Secondary traumatic stress",
+        "Workplace anxiety and stress",
+        "Difficulty establishing healthy boundaries",
+        "Emotional exhaustion",
+        "Work-life imbalance",
+        "Career transitions and loss of professional purpose"
+      ],
+      "closing": "Together, we can explore ways to protect your emotional well-being while maintaining a meaningful and sustainable professional life."
+    },
+    {
+      "eyebrow": "Family caregivers",
+      "title": "Supporting the person behind the caregiving role",
+      "subtitle": "Your identity and emotional needs matter beyond your responsibilities as a caregiver.",
+      "photo": "/images/family-caregiver.jpg",
+      "photo_alt": "A man holding his elderly mother’s hands as they smile at each other at home",
+      "body": "Caring for a loved one can be one of life’s most meaningful experiences, but it can also bring significant emotional, physical and psychological challenges.\n\nWhether you are caring for an aging parent, a spouse with a chronic illness or a loved one experiencing cognitive or functional decline, the responsibilities of caregiving can gradually affect your own well-being.\n\nYou may experience guilt when taking time for yourself, uncertainty about difficult decisions or grief as your loved one’s abilities and circumstances change.",
+      "list_lead": "Modera Counseling provides support for caregivers navigating:",
+      "items": [
+        "Caregiver stress and burnout",
+        "Anticipatory grief",
+        "Dementia-related caregiving challenges",
+        "Chronic and terminal illness within the family",
+        "Changing family roles and responsibilities",
+        "Difficult caregiving decisions",
+        "Feelings of guilt, resentment or emotional exhaustion",
+        "Grief, bereavement and adjustment following loss",
+        "Rediscovering personal identity after caregiving ends"
+      ],
+      "closing": "Our goal is to help you care for your own emotional well-being while navigating the responsibilities and changes associated with caring for someone you love."
+    },
+    {
+      "eyebrow": "Military-connected individuals and families",
+      "title": "Finding stability through uncertainty and change",
+      "subtitle": "Recognizing the unique emotional demands of military-connected life.",
+      "photo": "/images/military-family.jpg",
+      "photo_alt": "A service member in uniform smiling with her partner by a sunny window",
+      "body": "Military-connected life can bring unique opportunities, responsibilities and challenges. Frequent transitions, changing family roles, separation and uncertainty can place significant demands on emotional well-being.\n\nLocated in Warner Robins, Georgia, Modera Counseling recognizes the important role military-connected individuals and families play within our community.",
+      "list_lead": "We provide counseling support for adults navigating:",
+      "items": [
+        "Life transitions and adjustment",
+        "Separation and changing family responsibilities",
+        "Anxiety and prolonged stress",
+        "Caregiver responsibilities",
+        "Career and identity transitions",
+        "Emotional exhaustion",
+        "Grief and loss",
+        "Establishing stability during periods of uncertainty"
+      ],
+      "closing": "Our approach focuses on helping individuals develop practical coping strategies, strengthen emotional resilience and maintain a sense of personal identity while navigating life’s changing circumstances."
+    }
+  ],
+  "additional_title": "Additional Areas of Support",
+  "additional_intro": "Although Modera Counseling has a special focus on individuals who care for and support others, we also welcome adults seeking assistance with a variety of emotional and life challenges, including:",
+  "additional_items": [
+    "Anxiety",
+    "Depression",
+    "Stress management",
+    "Grief and loss",
+    "Adjustment difficulties",
+    "Self-esteem and personal identity",
+    "Healthy boundary development",
+    "Emotional regulation",
+    "Major life transitions",
+    "Personal growth and resilience"
+  ],
+  "additional_closing": "You do not need to reach a point of crisis before seeking support. Therapy can also be a proactive investment in your emotional well-being."
+}

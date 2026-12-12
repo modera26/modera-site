@@ -1,0 +1,462 @@
+# Editor settings for moderacounseling.com/admin
+backend:
+  name: github
+  repo: modera26/modera-site
+  branch: main
+site_url: https://moderacounseling.com
+logo_url: /favicon.svg
+media_folder: static/images/uploads
+public_folder: /images/uploads
+collections:
+- name: pages
+  label: Website pages
+  files:
+  - label: Contact details and booking links
+    name: settings
+    file: content/settings.json
+    fields:
+    - label: Phone
+      name: phone
+      widget: string
+    - label: Email
+      name: email
+      widget: string
+    - label: Address line 1
+      name: address_line1
+      widget: string
+    - label: Address line 2
+      name: address_line2
+      widget: string
+    - label: Consultation booking link (TherapyNotes)
+      name: consultation_url
+      widget: string
+      required: false
+      hint: Paste the full link starting with https://. Leave blank to send people to the Contact page.
+    - label: Client portal link (TherapyNotes)
+      name: portal_url
+      widget: string
+      required: false
+      hint: Paste the full link starting with https://. The portal button only shows when this is filled in.
+    - label: Tagline
+      name: tagline
+      widget: string
+    - label: Crisis line (footer)
+      name: crisis_line
+      widget: text
+  - label: Home page
+    name: home
+    file: content/home.json
+    fields:
+    - label: Small line above the headline
+      name: hero_eyebrow
+      widget: string
+    - label: Headline
+      name: hero_title
+      widget: string
+    - label: Headline last word (script style)
+      name: hero_accent
+      widget: string
+    - label: Line under the headline
+      name: hero_subtitle
+      widget: string
+    - label: Welcome heading
+      name: welcome_title
+      widget: string
+    - label: Welcome text
+      name: welcome_body
+      widget: text
+      hint: Leave a blank line between paragraphs.
+    - label: Welcome closing quote
+      name: welcome_quote
+      widget: text
+    - label: Our Mission
+      name: mission
+      widget: text
+    - label: Our Vision
+      name: vision
+      widget: text
+    - label: Core values
+      name: values
+      widget: list
+      fields:
+      - label: Value
+        name: name
+        widget: string
+      - label: Description
+        name: description
+        widget: text
+    - label: Closing banner heading (shown on most pages)
+      name: cta_title
+      widget: string
+    - label: Closing banner text
+      name: cta_text
+      widget: text
+  - label: About page
+    name: about
+    file: content/about.json
+    fields:
+    - label: Page heading
+      name: name_title
+      widget: string
+    - label: Role
+      name: role
+      widget: string
+    - label: Headshot
+      name: headshot
+      widget: image
+    - label: Bio
+      name: bio
+      widget: text
+      hint: Leave a blank line between paragraphs.
+    - label: Bio closing quote
+      name: bio_quote
+      widget: text
+    - label: Therapeutic approach
+      name: approach
+      widget: text
+      hint: Leave a blank line between paragraphs.
+    - label: Credentials heading
+      name: credentials_title
+      widget: string
+    - label: Credentials
+      name: credentials
+      widget: list
+      field:
+        label: Credential
+        name: item
+        widget: string
+  - label: Who I Help page
+    name: who
+    file: content/who.json
+    fields:
+    - label: Intro line
+      name: intro
+      widget: text
+    - label: Groups
+      name: groups
+      widget: list
+      fields:
+      - label: Small label above heading
+        name: eyebrow
+        widget: string
+        required: false
+      - label: Heading
+        name: title
+        widget: string
+      - label: Subheading
+        name: subtitle
+        widget: string
+        required: false
+      - label: Photo
+        name: photo
+        widget: image
+        required: false
+      - label: Photo description (for screen readers)
+        name: photo_alt
+        widget: string
+        required: false
+      - label: Text
+        name: body
+        widget: text
+        hint: Leave a blank line between paragraphs.
+      - label: Line before the list
+        name: list_lead
+        widget: text
+      - label: List
+        name: items
+        widget: list
+        field:
+          label: Item
+          name: item
+          widget: string
+      - label: Closing line
+        name: closing
+        widget: text
+    - label: Additional areas heading
+      name: additional_title
+      widget: string
+    - label: Additional areas intro
+      name: additional_intro
+      widget: text
+    - label: Additional areas
+      name: additional_items
+      widget: list
+      field:
+        label: Area
+        name: item
+        widget: string
+    - label: Additional areas closing
+      name: additional_closing
+      widget: text
+  - label: What to Expect page
+    name: expect
+    file: content/expect.json
+    fields:
+    - label: Page heading
+      name: title
+      widget: string
+    - label: Intro
+      name: intro
+      widget: text
+    - label: Lead line
+      name: lead
+      widget: text
+    - label: Steps
+      name: steps
+      widget: list
+      fields:
+      - label: Step title
+        name: title
+        widget: string
+      - label: Description
+        name: body
+        widget: text
+      - label: Extra note (optional)
+        name: note
+        widget: text
+        required: false
+    - label: Your role heading
+      name: role_title
+      widget: string
+    - label: Your role text
+      name: role_body
+      widget: text
+    - label: Your role closing line
+      name: role_closing
+      widget: text
+    - label: Method label
+      name: method_eyebrow
+      widget: string
+    - label: Method heading
+      name: method_title
+      widget: string
+    - label: Method subheading
+      name: method_subtitle
+      widget: string
+    - label: Method intro
+      name: method_intro
+      widget: text
+      hint: Leave a blank line between paragraphs.
+    - label: Method stages
+      name: stages
+      widget: list
+      fields:
+      - label: Stage
+        name: name
+        widget: string
+      - label: Subtitle
+        name: subtitle
+        widget: string
+      - label: Description
+        name: description
+        widget: text
+    - label: Method note
+      name: method_note
+      widget: text
+    - label: Method footer
+      name: method_footer
+      widget: text
+  - label: Insurance and Fees page
+    name: fees
+    file: content/fees.json
+    fields:
+    - label: Intro
+      name: intro
+      widget: text
+    - label: Insurance lead line
+      name: insurance_lead
+      widget: text
+    - label: Insurance plans
+      name: plans
+      widget: list
+      field:
+        label: Plan
+        name: item
+        widget: string
+    - label: Insurance notes
+      name: insurance_notes
+      widget: text
+      hint: Leave a blank line between paragraphs.
+    - label: Verification note
+      name: verify_note
+      widget: text
+    - label: Self-pay intro
+      name: selfpay_intro
+      widget: text
+    - label: Fees
+      name: fees
+      widget: list
+      fields:
+      - label: Service
+        name: service
+        widget: string
+      - label: Fee
+        name: fee
+        widget: string
+    - label: Fees note
+      name: fees_note
+      widget: text
+    - label: Cancellation policy heading
+      name: policy_title
+      widget: string
+    - label: Cancellation policy
+      name: policy_body
+      widget: text
+      hint: Leave a blank line between paragraphs.
+    - label: Good Faith Estimate heading
+      name: gfe_title
+      widget: string
+    - label: Good Faith Estimate text
+      name: gfe_body
+      widget: text
+      hint: Leave a blank line between paragraphs.
+  - label: Resources page
+    name: resources
+    file: content/resources.json
+    fields:
+    - label: Page heading
+      name: title
+      widget: string
+    - label: Lead line
+      name: lead
+      widget: text
+    - label: Intro
+      name: intro
+      widget: text
+      hint: Leave a blank line between paragraphs.
+    - label: Categories
+      name: categories
+      widget: list
+      fields:
+      - label: Category
+        name: name
+        widget: string
+      - label: Description
+        name: description
+        widget: text
+      hint: If you rename a category, articles filed under the old name need their category updated too.
+    - label: Text shown when a category has no articles
+      name: empty_note
+      widget: string
+    - label: Disclaimer
+      name: disclaimer
+      widget: text
+  - label: For Professionals page
+    name: professionals
+    file: content/professionals.json
+    fields:
+    - label: Page heading
+      name: title
+      widget: string
+    - label: Intro
+      name: intro
+      widget: text
+    - label: Special interest
+      name: interest
+      widget: text
+    - label: Partners heading
+      name: partners_title
+      widget: string
+    - label: Referral partners
+      name: partners
+      widget: list
+      field:
+        label: Partner
+        name: item
+        widget: string
+    - label: When to refer heading
+      name: when_title
+      widget: string
+    - label: When to refer text
+      name: when_body
+      widget: text
+    - label: Closing
+      name: closing
+      widget: text
+      hint: Leave a blank line between paragraphs.
+    - label: Confidentiality warning
+      name: warning
+      widget: text
+  - label: Contact page
+    name: contact
+    file: content/contact.json
+    fields:
+    - label: Page heading
+      name: title
+      widget: string
+    - label: Intro
+      name: intro
+      widget: text
+    - label: Lead line
+      name: lead
+      widget: text
+    - label: Availability heading
+      name: availability_title
+      widget: string
+    - label: Availability
+      name: availability
+      widget: text
+      hint: Leave a blank line between paragraphs.
+    - label: Consultation button label
+      name: consultation_label
+      widget: string
+    - label: Portal button label
+      name: portal_label
+      widget: string
+    - label: Privacy note
+      name: privacy_note
+      widget: text
+    - label: Emergency note
+      name: emergency_note
+      widget: text
+- name: articles
+  label: Resource Center articles
+  label_singular: Article
+  folder: content/articles
+  create: true
+  slug: '{{slug}}'
+  extension: md
+  format: frontmatter
+  summary: '{{title}} ({{category}})'
+  fields:
+  - label: Title
+    name: title
+    widget: string
+  - label: Date
+    name: date
+    widget: datetime
+    time_format: false
+    format: YYYY-MM-DD
+  - label: Category
+    name: category
+    widget: select
+    options:
+    - Caregiver Well-Being
+    - Professional Well-Being
+    - Mental Health and Aging
+    - Grief and Life Transitions
+    - Everyday Emotional Wellness
+  - label: Short summary (one sentence)
+    name: summary
+    widget: string
+    required: false
+  - label: Image (optional)
+    name: image
+    widget: image
+    required: false
+  - label: Image description
+    name: image_alt
+    widget: string
+    required: false
+  - label: Video link (YouTube or Vimeo, optional)
+    name: video
+    widget: string
+    required: false
+  - label: Hide from the website (draft)
+    name: draft
+    widget: boolean
+    default: false
+    required: false
+  - label: Article
+    name: body
+    widget: markdown

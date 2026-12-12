@@ -1,0 +1,68 @@
+{
+  "title": "Beginning Your Counseling Journey",
+  "intro": "Starting therapy can feel unfamiliar, especially if you are accustomed to being the person others rely on for support.",
+  "lead": "At Modera Counseling, we strive to make the process approachable, collaborative and transparent.",
+  "steps": [
+    {
+      "title": "Initial Consultation",
+      "body": "Your initial consultation provides an opportunity to briefly discuss your concerns, learn more about our services and determine whether Modera Counseling may be an appropriate fit for your needs.",
+      "note": ""
+    },
+    {
+      "title": "Intake and Initial Assessment",
+      "body": "During your first clinical appointment, we will explore your current concerns, personal history, strengths, support systems and goals for counseling.",
+      "note": "You do not need to have all the answers or know exactly what you want to accomplish before beginning therapy."
+    },
+    {
+      "title": "Developing Your Treatment Plan",
+      "body": "Together, we will identify meaningful goals and develop an individualized treatment plan that reflects your needs, preferences and circumstances.",
+      "note": ""
+    },
+    {
+      "title": "Ongoing Counseling",
+      "body": "Subsequent sessions focus on addressing identified concerns, developing practical coping strategies, increasing emotional awareness and working toward your treatment goals.",
+      "note": ""
+    },
+    {
+      "title": "Reviewing Progress",
+      "body": "We will periodically review your progress and adjust your treatment plan as needed. As your goals are achieved, we will discuss appropriate next steps, including maintenance sessions or completion of treatment.",
+      "note": ""
+    }
+  ],
+  "role_title": "Your Role in Therapy",
+  "role_body": "Therapy is a collaborative process. You are encouraged to ask questions, express concerns and participate actively in decisions about your care.",
+  "role_closing": "You do not have to navigate this process alone.",
+  "method_eyebrow": "Our Approach to Emotional Well-Being",
+  "method_title": "The Modera Method™",
+  "method_subtitle": "A framework for sustainable emotional well-being",
+  "method_intro": "At Modera Counseling, we believe meaningful change involves more than reducing symptoms. It involves developing the awareness, skills and confidence necessary to navigate life’s challenges in a sustainable way.\n\nThe Modera Method™ is our guiding framework for supporting this process.",
+  "stages": [
+    {
+      "name": "Stability",
+      "subtitle": "Establishing a Foundation",
+      "description": "We begin by identifying immediate concerns, reducing emotional overwhelm and developing practical strategies to restore a sense of stability."
+    },
+    {
+      "name": "Perspective",
+      "subtitle": "Understanding Your Experiences",
+      "description": "We explore the thoughts, emotions, experiences and circumstances that influence your well-being, helping you develop greater awareness and understanding."
+    },
+    {
+      "name": "Adaptation",
+      "subtitle": "Developing Healthier Responses",
+      "description": "We work collaboratively to strengthen coping strategies, establish healthier boundaries and develop practical skills for responding to life’s challenges."
+    },
+    {
+      "name": "Purpose",
+      "subtitle": "Reconnecting With What Matters",
+      "description": "We explore your values, priorities, strengths and personal goals, helping you reconnect with a sense of meaning beyond your responsibilities to others."
+    },
+    {
+      "name": "Persistence",
+      "subtitle": "Sustaining Meaningful Change",
+      "description": "We focus on maintaining progress, recognizing emerging challenges and strengthening the skills necessary to support long-term emotional well-being."
+    }
+  ],
+  "method_note": "Progress is not always linear. Individuals may revisit each stage as their needs and circumstances evolve.",
+  "method_footer": "The Modera Method™ is a flexible, practice-developed framework that integrates established therapeutic approaches. Your treatment is individualized to reflect your unique needs, circumstances and goals."
+}

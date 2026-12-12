@@ -1,0 +1,29 @@
+{
+  "title": "The Modera Resource Center",
+  "lead": "Knowledge is an important part of emotional well-being.",
+  "intro": "The Modera Resource Center provides educational articles, practical tools and selected resources designed to help individuals better understand mental health, caregiving, stress and life’s transitions.\n\nWhether you are currently receiving counseling services or simply exploring ways to support your emotional well-being, we invite you to explore these resources.",
+  "categories": [
+    {
+      "name": "Caregiver Well-Being",
+      "description": "Information and practical strategies for navigating caregiving responsibilities, emotional exhaustion, anticipatory grief and changing family roles."
+    },
+    {
+      "name": "Professional Well-Being",
+      "description": "Resources for helping professionals experiencing workplace stress, compassion fatigue, burnout and difficulty maintaining healthy boundaries."
+    },
+    {
+      "name": "Mental Health and Aging",
+      "description": "Educational information about emotional well-being throughout the aging process, life transitions, independence and the psychological impact of changing abilities."
+    },
+    {
+      "name": "Grief and Life Transitions",
+      "description": "Supportive information for individuals navigating loss, uncertainty, changing relationships and significant life adjustments."
+    },
+    {
+      "name": "Everyday Emotional Wellness",
+      "description": "Practical strategies for managing stress, developing emotional awareness, strengthening coping skills and maintaining healthier routines."
+    }
+  ],
+  "empty_note": "New articles and videos are coming soon.",
+  "disclaimer": "Resources provided on this website are for educational purposes and are not intended to replace individualized mental health treatment, medical advice or emergency services."
+}
