@@ -409,6 +409,34 @@ collections:
     - label: Emergency note
       name: emergency_note
       widget: text
+  - label: Digital business card (moderacounseling.com/card)
+    name: card
+    file: content/card.json
+    fields:
+    - label: Name
+      name: name
+      widget: string
+    - label: Credentials (after the name)
+      name: credentials
+      widget: string
+      required: false
+    - label: Title
+      name: title
+      widget: string
+    - label: Second line (role and practice)
+      name: role
+      widget: string
+    - label: Photo
+      name: photo
+      widget: image
+      hint: Use a JPG. A square-ish headshot works best. This photo is also saved to people's phones with the contact.
+    - label: Short introduction
+      name: intro
+      widget: text
+    - label: Show office address and Directions button
+      name: show_address
+      widget: boolean
+      default: true
 - name: articles
   label: Resource Center articles
   label_singular: Article

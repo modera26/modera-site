@@ -76,6 +76,7 @@ function videoEmbed(url) {
 const S = read('settings');
 const home = read('home'), about = read('about'), who = read('who'), expect = read('expect');
 const fees = read('fees'), resources = read('resources'), pros = read('professionals'), contact = read('contact');
+const card = read('card');
 
 const artDir = path.join(ROOT, 'content', 'articles');
 const articles = (fs.existsSync(artDir) ? fs.readdirSync(artDir) : [])
@@ -94,6 +95,34 @@ const PAGES = [
 const bookHref = safeUrl(S.consultation_url) || '/contact/';
 const bookExt = safeUrl(S.consultation_url) ? ' target="_blank" rel="noopener"' : '';
 
+
+// ---------- search engine details ----------
+const SITE = 'https://moderacounseling.com';
+const addrMatch = String(S.address_line2 || '').match(/^(.*?),\s*([A-Za-z]{2})\s+(\d{5}(?:-\d{4})?)/);
+const SCHEMA = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'MedicalBusiness',
+  '@id': SITE + '/#practice',
+  name: 'Modera Counseling LLC',
+  description: 'Counseling for helping professionals, family caregivers and military-connected individuals in Warner Robins, Georgia, and by telehealth across Georgia.',
+  url: SITE + '/',
+  logo: SITE + '/images/og-image.jpg',
+  image: SITE + '/images/og-image.jpg',
+  telephone: '+1' + String(S.phone || '').replace(/[^0-9]/g, ''),
+  email: S.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: S.address_line1,
+    addressLocality: addrMatch ? addrMatch[1] : '',
+    addressRegion: addrMatch ? addrMatch[2] : 'GA',
+    postalCode: addrMatch ? addrMatch[3] : '',
+    addressCountry: 'US',
+  },
+  areaServed: { '@type': 'State', name: 'Georgia' },
+  medicalSpecialty: 'Psychiatric',
+  founder: { '@type': 'Person', name: 'Christina Mason', jobTitle: 'Licensed Clinical Social Worker' },
+}).replace(/</g, '\\u003c');
+
 const MARK = (size, cls = '', label = '') => `<svg class="mark ${cls}" width="${size}" height="${size}" viewBox="0 0 200 200" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}><path d="M93 179.7 A80 80 0 1 1 122.1 176.9" fill="none" stroke="currentColor" stroke-width="12"/><path d="M57 140 L57 62 L77 62 L98 86 L119 62 L140 62 L140 176 A86 86 0 0 1 119 183.9 L119 88 L98 113 L76 88 L76 140 Z" fill="currentColor"/></svg>`;
 
 function layout({ url, title, description, body }) {
@@ -105,8 +134,18 @@ function layout({ url, title, description, body }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${SITE}${url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Modera Counseling">
+<meta property="og:url" content="${SITE}${url}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
+<meta property="og:image" content="${SITE}/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+${S.google_verification ? `<meta name="google-site-verification" content="${esc(S.google_verification)}">` : ''}
+<script type="application/ld+json">${SCHEMA}</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -310,6 +349,133 @@ pages['/contact/'] = {
 </div></section>`,
 };
 
+
+
+// Search-friendly titles and descriptions (what shows up in Google results).
+const SEO = {
+  '/': ['Therapist in Warner Robins, GA | Modera Counseling', 'Counseling for helping professionals, family caregivers and military-connected individuals. In-person therapy in Warner Robins, Georgia, and telehealth across Georgia.'],
+  '/about/': ['Christina Mason, LCSW | Therapist in Warner Robins, GA', null],
+  '/who-i-help/': ['Therapy for Caregivers, Helping Professionals and Military Families | Modera Counseling', null],
+  '/what-to-expect/': ['What to Expect in Therapy | Modera Counseling, Warner Robins', null],
+  '/insurance-and-fees/': ['Insurance and Fees | Modera Counseling, Warner Robins, GA', null],
+  '/resources/': ['Mental Health Resources | Modera Counseling', null],
+  '/for-professionals/': ['Professional Referrals | Modera Counseling, Warner Robins, GA', null],
+  '/contact/': ['Contact | Book a Consultation | Modera Counseling, Warner Robins', 'Call 478-216-3191 or email to book a consultation with Modera Counseling in Warner Robins, Georgia. Telehealth available across Georgia.'],
+};
+for (const [u, [t, d]] of Object.entries(SEO)) {
+  if (!pages[u]) continue;
+  pages[u].title = t;
+  if (d) pages[u].description = d;
+}
+
+// ---------- digital business card (/card/) ----------
+// A standalone page (no site menu) plus a "Save Contact" file people can add to their phone.
+const VCF_NAME = 'christina-mason.vcf';
+function buildVcard() {
+  const crlf = '\r\n';
+  const ve = (s) => String(s || '').replace(/\\/g, '\\\\').replace(/,/g, '\\,').replace(/;/g, '\;').replace(/\n/g, '\\n');
+  const parts = String(card.name || '').trim().split(/\s+/);
+  const last = parts.length > 1 ? parts.pop() : '';
+  const first = parts.join(' ');
+  const m = String(S.address_line2 || '').match(/^(.*?),\s*([A-Za-z]{2})\s+(\d{5}(?:-\d{4})?)/);
+  const digits = String(S.phone || '').replace(/[^0-9]/g, '');
+  const lines = [
+    'BEGIN:VCARD', 'VERSION:3.0',
+    `N:${ve(last)};${ve(first)};;;${ve(card.credentials)}`,
+    `FN:${String(card.name || '').replace(/[\r\n]/g, ' ')}${card.credentials ? ', ' + String(card.credentials).replace(/[\r\n]/g, ' ') : ''}`,
+    'ORG:Modera Counseling LLC',
+    `TITLE:${ve(card.title)}`,
+    `TEL;TYPE=WORK,VOICE:${digits.length === 10 ? '+1' + digits : digits}`,
+    `EMAIL;TYPE=WORK,INTERNET:${S.email}`,
+    m ? `ADR;TYPE=WORK:;;${ve(S.address_line1)};${ve(m[1])};${m[2]};${m[3]};USA` : `ADR;TYPE=WORK:;;${ve(S.address_line1)} ${ve(S.address_line2)};;;;`,
+    'URL:https://moderacounseling.com',
+  ];
+  const photoPath = path.join(ROOT, 'static', String(card.photo || '').replace(/^\//, ''));
+  if (card.photo && fs.existsSync(photoPath) && /\.jpe?g$/i.test(photoPath)) {
+    const b64 = fs.readFileSync(photoPath).toString('base64');
+    let line = 'PHOTO;ENCODING=b;TYPE=JPEG:' + b64;
+    const folded = [line.slice(0, 75)];
+    for (let i = 75; i < line.length; i += 74) folded.push(' ' + line.slice(i, i + 74));
+    lines.push(folded.join(crlf));
+  }
+  lines.push('END:VCARD');
+  return lines.join(crlf) + crlf;
+}
+
+function cardPage() {
+  const mapQ = encodeURIComponent(`${S.address_line1}, ${S.address_line2}`);
+  const fullName = `${card.name}${card.credentials ? ', ' + card.credentials : ''}`;
+  const ICON = {
+    phone: '<path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/>',
+    mail: '<path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.4V17h16V7.4l-8 5.3zM5.2 7 12 11.5 18.8 7z"/>',
+    cal: '<path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3zm-2 8v9h14v-9zm0-2h14V6H5z"/>',
+    web: '<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.9a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4.1c.8 1.1 1.5 2.4 1.9 3.9h-3.8c.4-1.5 1.1-2.8 1.9-3.9zM4.3 14a8 8 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4zm.8 2h2.9c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16zM8 8H5.1a8 8 0 0 1 4.3-3.6C8.8 5.5 8.3 6.7 8 8zm4 11.9c-.8-1.1-1.5-2.4-1.9-3.9h3.8c-.4 1.5-1.1 2.8-1.9 3.9zM14.3 14H9.7a14.6 14.6 0 0 1 0-4h4.6a14.6 14.6 0 0 1 0 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 0 1-4.3 3.6zm1.7-5.6a16.5 16.5 0 0 0 0-4h3.4a8 8 0 0 1 0 4z"/>',
+    pin: '<path d="M12 2a7 7 0 0 1 7 7c0 5.2-7 13-7 13S5 14.2 5 9a7 7 0 0 1 7-7zm0 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/>',
+    save: '<path d="M15 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2zm9 4c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z"/>',
+    share: '<path d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7c0 .3 0 .5.1.8L8.4 11.2a3 3 0 1 0 0 3.6l6.7 3.4A3 3 0 1 0 18 16z"/>',
+  };
+  const ic = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
+  const link = (href, icon, label, ext) => `<a class="cbtn" href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${ic(icon)}<span>${esc(label)}</span></a>`;
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5B1F2E">
+<title>${esc(fullName)} | Modera Counseling</title>
+<meta name="description" content="${esc(card.intro)}">
+<meta property="og:title" content="${esc(fullName)} | Modera Counseling">
+<meta property="og:description" content="${esc(card.intro)}">
+<meta property="og:image" content="https://moderacounseling.com${esc(card.photo)}">
+<link rel="canonical" href="https://moderacounseling.com/card/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Lato:ital,wght@0,400;0,700;1,400&family=Allura&display=swap">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body class="card-body">
+<main class="bcard-wrap">
+<article class="bcard">
+<header class="bcard-top">
+<div class="bcard-brand">${MARK(34)}<span class="brand-text"><span class="brand-name">MODERA</span><span class="brand-sub">COUNSELING LLC</span></span></div>
+${card.photo ? `<img class="bcard-photo" src="${esc(card.photo)}" alt="${esc(card.name)}" width="360" height="450">` : ''}
+</header>
+<div class="bcard-body">
+<h1>${esc(card.name)}${card.credentials ? `<span class="cred">, ${esc(card.credentials)}</span>` : ''}</h1>
+<p class="bcard-title">${esc(card.title)}</p>
+<p class="bcard-role">${esc(card.role)}</p>
+<div class="rule"></div>
+<p class="bcard-intro">${esc(card.intro)}</p>
+<div class="bcard-actions">
+<a class="cbtn primary" href="/${VCF_NAME}" download>${ic('save')}<span>Save Contact</span></a>
+${link(telHref(S.phone), 'phone', 'Call ' + S.phone)}
+${link('mailto:' + S.email, 'mail', 'Email')}
+${link(bookHref, 'cal', 'Book a Consultation', !!bookExt)}
+${link('/', 'web', 'Website')}
+${card.show_address ? link('https://www.google.com/maps/search/?api=1&query=' + mapQ, 'pin', 'Directions', true) : ''}
+</div>
+${card.show_address ? `<p class="bcard-addr">${esc(S.address_line1)}<br>${esc(S.address_line2)}</p>` : ''}
+</div>
+<div class="bcard-share">
+<img src="/images/card-qr.svg" alt="QR code that opens this card" width="220" height="220">
+<p>Scan to save my contact</p>
+<button class="cbtn ghost" type="button" id="share-card">${ic('share')}<span>Share this card</span></button>
+</div>
+<footer class="bcard-foot"><p class="tagline">${esc(S.tagline)}</p><p>${esc(S.crisis_line)}</p></footer>
+</article>
+</main>
+<script>
+(function(){var b=document.getElementById('share-card');if(!b)return;var u='https://moderacounseling.com/card/';
+b.addEventListener('click',function(){var s=b.querySelector('span');
+if(navigator.share){navigator.share({title:${JSON.stringify(fullName + ' | Modera Counseling')},url:u}).catch(function(){});}
+else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){s.textContent='Link copied';setTimeout(function(){s.textContent='Share this card';},2500);});}
+else{prompt('Copy this link',u);}});})();
+</script>
+</body>
+</html>`;
+}
+
 // ---------- write ----------
 function copyDir(src, dst) {
   fs.mkdirSync(dst, { recursive: true });
@@ -325,8 +491,11 @@ for (const [url, p] of Object.entries(pages)) {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'index.html'), layout({ url, ...p }));
 }
+fs.mkdirSync(path.join(OUT, 'card'), { recursive: true });
+fs.writeFileSync(path.join(OUT, 'card', 'index.html'), cardPage());
+fs.writeFileSync(path.join(OUT, VCF_NAME), buildVcard());
 fs.writeFileSync(path.join(OUT, '404.html'), layout({ url: '/404', title: 'Page not found | Modera Counseling', description: '', body: `${band('Page not found', 'We could not find that page', '')}<section><div class="wrap narrow stack"><p><a class="btn-m" href="/">Go to the home page</a></p></div></section>` }));
 const base = 'https://moderacounseling.com';
-fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Object.keys(pages).map((u) => `<url><loc>${base}${u}</loc></url>`).join('')}</urlset>\n`);
+fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Object.keys(pages).concat(['/card/']).map((u) => `<url><loc>${base}${u}</loc></url>`).join('')}</urlset>\n`);
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nDisallow: /admin/\nSitemap: ${base}/sitemap.xml\n`);
-console.log(`Built ${Object.keys(pages).length} pages and ${articles.length} articles into dist/`);
+console.log(`Built ${Object.keys(pages).length} pages, the /card/ page and ${articles.length} articles into dist/`);
