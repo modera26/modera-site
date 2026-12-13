@@ -412,6 +412,7 @@ function cardPage() {
     web: '<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.9a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4.1c.8 1.1 1.5 2.4 1.9 3.9h-3.8c.4-1.5 1.1-2.8 1.9-3.9zM4.3 14a8 8 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4zm.8 2h2.9c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16zM8 8H5.1a8 8 0 0 1 4.3-3.6C8.8 5.5 8.3 6.7 8 8zm4 11.9c-.8-1.1-1.5-2.4-1.9-3.9h3.8c-.4 1.5-1.1 2.8-1.9 3.9zM14.3 14H9.7a14.6 14.6 0 0 1 0-4h4.6a14.6 14.6 0 0 1 0 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 0 1-4.3 3.6zm1.7-5.6a16.5 16.5 0 0 0 0-4h3.4a8 8 0 0 1 0 4z"/>',
     pin: '<path d="M12 2a7 7 0 0 1 7 7c0 5.2-7 13-7 13S5 14.2 5 9a7 7 0 0 1 7-7zm0 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/>',
     save: '<path d="M15 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2zm9 4c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z"/>',
+    qr: '<path d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h2v2h-2zm2 2h2v2h-2zm2-2h2v2h-2zm2 2h2v2h-2zm-6 2h2v2h-2zm2 2h2v2h-2zm2-2h2v2h-2zm2 2h2v2h-2z"/>',
     share: '<path d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7c0 .3 0 .5.1.8L8.4 11.2a3 3 0 1 0 0 3.6l6.7 3.4A3 3 0 1 0 18 16z"/>',
   };
   const ic = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
@@ -429,12 +430,28 @@ function cardPage() {
 <meta property="og:image" content="https://moderacounseling.com${esc(card.photo)}">
 <link rel="canonical" href="https://moderacounseling.com/card/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/card.webmanifest">
+<link rel="apple-touch-icon" href="/images/card-icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="My Card">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Lato:ital,wght@0,400;0,700;1,400&family=Allura&display=swap">
 <link rel="stylesheet" href="/css/site.css">
 </head>
 <body class="card-body">
+<div class="qr-screen" id="qr-screen" hidden>
+<div class="qr-inner">
+${card.photo ? `<img class="qr-photo" src="${esc(card.photo)}" alt="" width="360" height="450">` : ''}
+<p class="qr-name">${esc(fullName)}</p>
+<p class="qr-sub">Modera Counseling LLC</p>
+<div class="qr-box"><img src="/images/card-qr.svg" alt="QR code to save my contact" width="300" height="300"></div>
+<p class="qr-hint">Scan with your phone camera to save my contact</p>
+<div class="qr-actions"><button type="button" class="cbtn primary" id="qr-share">${ic('share')}<span>Send my card</span></button><button type="button" class="cbtn ghost light" id="qr-close"><span>View full card</span></button></div>
+</div>
+</div>
 <main class="bcard-wrap">
 <article class="bcard">
 <header class="bcard-top">
@@ -448,6 +465,7 @@ ${card.photo ? `<img class="bcard-photo" src="${esc(card.photo)}" alt="${esc(car
 <div class="rule"></div>
 <p class="bcard-intro">${esc(card.intro)}</p>
 <div class="bcard-actions">
+<button type="button" class="cbtn qr-open" id="qr-open">${ic('qr')}<span>Show my QR code</span></button>
 <a class="cbtn primary" href="/${VCF_NAME}" download>${ic('save')}<span>Save Contact</span></a>
 ${link(telHref(S.phone), 'phone', 'Call ' + S.phone)}
 ${link('mailto:' + S.email, 'mail', 'Email')}
@@ -466,6 +484,16 @@ ${card.show_address ? `<p class="bcard-addr">${esc(S.address_line1)}<br>${esc(S.
 </article>
 </main>
 <script>
+(function(){var q=document.getElementById('qr-screen');
+function show(){q.hidden=false;document.body.classList.add('qr-on');}
+function hide(){q.hidden=true;document.body.classList.remove('qr-on');}
+var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+if(standalone||/[?&](app|qr)=1/.test(location.search))show();
+document.getElementById('qr-open').addEventListener('click',show);
+document.getElementById('qr-close').addEventListener('click',hide);
+document.getElementById('qr-share').addEventListener('click',function(){var u='https://moderacounseling.com/card/';
+if(navigator.share){navigator.share({title:${JSON.stringify(fullName + ' | Modera Counseling')},url:u}).catch(function(){});}
+else if(navigator.clipboard){navigator.clipboard.writeText(u);}});})();
 (function(){var b=document.getElementById('share-card');if(!b)return;var u='https://moderacounseling.com/card/';
 b.addEventListener('click',function(){var s=b.querySelector('span');
 if(navigator.share){navigator.share({title:${JSON.stringify(fullName + ' | Modera Counseling')},url:u}).catch(function(){});}
